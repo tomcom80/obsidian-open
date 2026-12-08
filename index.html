@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Open in Obsidian</title>
+<style>
+  body { font: 17px -apple-system, system-ui, sans-serif; margin: 0; min-height: 100vh;
+         display: flex; align-items: center; justify-content: center; background: #f6f6f6; color: #222; }
+  main { text-align: center; padding: 24px; }
+  a.btn { display: inline-block; margin-top: 12px; padding: 12px 22px; border-radius: 10px;
+          background: #7c3aed; color: #fff; text-decoration: none; font-weight: 600; }
+  p { margin: 6px 0; }
+  .page { color: #666; font-size: 15px; word-break: break-all; }
+  @media (prefers-color-scheme: dark) { body { background: #1c1c1e; color: #eee; } .page { color: #aaa; } }
+</style>
+</head>
+<body>
+<main>
+  <p id="msg">Opening in Obsidian…</p>
+  <p class="page" id="page"></p>
+  <a class="btn" id="open" href="#" hidden>Open in Obsidian</a>
+</main>
+<script>
+  // The page name travels after the "#", which browsers never send to the server.
+  // Link form: https://tomcom80.github.io/obsidian-open/#people/anna
+  (function () {
+    var VAULT = "GBrain";
+    var file = decodeURIComponent(location.hash.replace(/^#/, ""));
+    var ok = /^[A-Za-z0-9][A-Za-z0-9/_.\- ]*$/.test(file) && file.indexOf("..") === -1;
+    var msg = document.getElementById("msg");
+    if (!ok) { msg.textContent = "No page given."; return; }
+    var target = "obsidian://open?vault=" + encodeURIComponent(VAULT) + "&file=" + encodeURIComponent(file);
+    document.getElementById("page").textContent = file;
+    var btn = document.getElementById("open");
+    btn.href = target;
+    btn.hidden = false;
+    location.href = target;
+    setTimeout(function () { msg.textContent = "Tap to open in Obsidian:"; }, 1200);
+  })();
+</script>
+</body>
+</html>
